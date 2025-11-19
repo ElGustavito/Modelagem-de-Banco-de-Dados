@@ -1,0 +1,47 @@
+CREATE DATABASE PASSAGENS_AEREAS;
+USE PASSAGENS_AEREAS;
+
+CREATE TABLE AVIAO (
+    NumSeriAviao INT NOT NULL,
+    ModeloAviao VARCHAR(40),
+    PRIMARY KEY (NumSeriAviao)
+);
+
+CREATE TABLE VOO (
+    NumVoo INT NOT NULL,
+    PilotoVoo VARCHAR(50),
+    AeroPartVoo VARCHAR(50),
+    AeroChegaVoo VARCHAR(50),
+    NumSeriAviao INT NOT NULL,
+    PRIMARY KEY (NumVoo),
+    FOREIGN KEY (NumSeriAviao) REFERENCES AVIAO(NumSeriAviao)
+);
+
+CREATE TABLE ASSENTO (
+    CodAssento INT NOT NULL,
+    NumeroSeriAviao INT NOT NULL,
+    PRIMARY KEY (CodAssento),
+    FOREIGN KEY (NumeroSeriAviao) REFERENCES AVIAO(NumSeriAviao)
+);
+
+CREATE TABLE ECONOMICO (
+    CodAssento INT NOT NULL,
+    CodEco INT NOT NULL,
+    PRIMARY KEY (CodAssento),
+    FOREIGN KEY (CodAssento) REFERENCES ASSENTO(CodAssento)
+);
+
+CREATE TABLE EXECUTIVO (
+    CodAssento INT NOT NULL,
+    CodExe INT NOT NULL,
+    PRIMARY KEY (CodAssento),
+    FOREIGN KEY (CodAssento) REFERENCES ASSENTO(CodAssento)
+);
+
+CREATE TABLE PASSAGEIRO (
+    CPF CHAR(11) NOT NULL,
+    NomePass VARCHAR(80),
+    CodAssento INT,
+    PRIMARY KEY (CPF),
+    FOREIGN KEY (CodAssento) REFERENCES ASSENTO(CodAssento)
+);

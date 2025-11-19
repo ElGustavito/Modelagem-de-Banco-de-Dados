@@ -1,0 +1,8 @@
+--Alteração
+UPDATE PASSAGEIRO
+SET NomePass = 'Ana Beatriz Santos'
+WHERE CPF = '12345678901';
+
+--Exclusão
+DELETE FROM PASSAGEIRO
+WHERE CPF = '55544433322';
